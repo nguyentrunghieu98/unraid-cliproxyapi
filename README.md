@@ -1,5 +1,7 @@
 # CLIProxyAPI + Oh My CPA for Unraid
 
+**English** · [Tiếng Việt](README.vi.md)
+
 Unraid Docker templates and a one-shot installer for:
 
 | App | Image | What it does |
