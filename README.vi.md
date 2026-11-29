@@ -89,6 +89,20 @@ lệnh `docker run` mà nó sinh ra, nên YAML thụt lề sẽ bị hỏng. Bư
 Health check dùng `perl` gọi tới `/healthz`, vì Unraid xóa ký tự `<` và `>` khỏi các trường template
 trông giống HTML, nên không dùng được kiểu chuyển hướng `/dev/tcp` của bash.
 
+## Giao diện tiếng Việt (image tùy chọn)
+
+Giao diện Oh My CPA gốc có tiếng Trung, tiếng Anh và tiếng Mã Lai. Repo này build image
+`ghcr.io/nguyentrunghieu98/oh-my-cpa-vi`: **giữ nguyên bản phát hành gốc**, chỉ thêm bản dịch tiếng Việt
+([`oh-my-cpa-vi/`](oh-my-cpa-vi)), chọn **Tiếng Việt** trong menu ngôn ngữ.
+
+- Một [workflow](.github/workflows/oh-my-cpa-vi.yml) kiểm tra upstream mỗi 6 giờ và tự build lại khi có
+  bản phát hành mới hoặc bản dịch thay đổi, nên tab Docker vẫn báo cập nhật như bình thường.
+- Câu nào upstream thêm hoặc sửa sau khi dịch sẽ tạm hiện tiếng Anh, build không bị lỗi vì chúng.
+  Nếu build thất bại, image cũ vẫn được giữ nguyên.
+- Cách dùng: sửa container Oh-My-CPA, đổi *Repository* thành `ghcr.io/nguyentrunghieu98/oh-my-cpa-vi:latest`
+  (có thể đặt *Default language* là `vi`). Khi upstream có sẵn tiếng Việt thì đổi lại về
+  `wiziscool/oh-my-cpa:latest`.
+
 ## Lưu ý bảo mật
 
 - **Không bao giờ để trống `access.api-keys`**: khi đó CPA cho bất kỳ ai gọi `/v1` mà không cần key.

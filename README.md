@@ -83,6 +83,20 @@ in OMC (Config) or directly in `/mnt/user/appdata/cli-proxy-api/config.yaml` (CP
 The health check uses `perl` against `/healthz` because Unraid strips `<` and `>` from template
 fields that look like HTML, which rules out bash's `/dev/tcp` redirections.
 
+## Vietnamese console (optional image)
+
+Oh My CPA's console ships in Chinese, English and Malay. This repository builds
+`ghcr.io/nguyentrunghieu98/oh-my-cpa-vi`: the **unchanged upstream release** plus a Vietnamese
+catalog ([`oh-my-cpa-vi/`](oh-my-cpa-vi)), selectable as **Tiếng Việt** in the language menu.
+
+- A [workflow](.github/workflows/oh-my-cpa-vi.yml) checks upstream every 6 hours and rebuilds when a
+  new release or a translation change appears, so the Docker tab keeps offering updates.
+- Sentences added or changed upstream after the translation fall back to English; the build never
+  breaks on them. A failed build keeps the previous image.
+- To use it, edit the Oh-My-CPA container and set *Repository* to
+  `ghcr.io/nguyentrunghieu98/oh-my-cpa-vi:latest` (optionally *Default language* `vi`). Switch back to
+  `wiziscool/oh-my-cpa:latest` once upstream ships Vietnamese.
+
 ## Security notes
 
 - **Never leave `access.api-keys` empty**: CPA then serves `/v1` to anyone without a key.
