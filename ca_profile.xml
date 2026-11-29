@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<Maintainer>
+  <Icon>https://raw.githubusercontent.com/YOUR_GITHUB_USER/unraid-cliproxyapi/main/icons/cliproxyapi.png</Icon>
+  <Profile>Unraid templates for CLIProxyAPI (AI gateway) and Oh My CPA (its web console).</Profile>
+  <GitHub>https://github.com/YOUR_GITHUB_USER/unraid-cliproxyapi</GitHub>
+</Maintainer>

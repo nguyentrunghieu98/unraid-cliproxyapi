@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>CLIProxyAPI</Name>
+  <Repository>eceasy/cli-proxy-api:latest</Repository>
+  <Registry>https://hub.docker.com/r/eceasy/cli-proxy-api</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/YOUR_GITHUB_USER/unraid-cliproxyapi/issues</Support>
+  <Project>https://github.com/router-for-me/CLIProxyAPI</Project>
+  <Overview>CLIProxyAPI (CPA) is a self-hosted AI gateway that exposes OpenAI, Claude, Gemini and Responses compatible APIs on top of your own OAuth accounts (Codex, Claude Code, Gemini CLI, Antigravity, Copilot, Kimi...) and upstream API keys, with routing, failover and quota handling.&#xD;
+&#xD;
+Pair it with the Oh-My-CPA template for a full web console (providers, OAuth sign-in, routing, request records, cost analytics).&#xD;
+&#xD;
+FIRST START: when /data/config.yaml does not exist, this template writes a minimal v8 config (port 8317, remote management on, usage statistics on, auth dir /data/auths) and one client API key. Set "Client API key" below, or leave it empty and read the generated key from the container log. The seed only runs once: afterwards edit config.yaml or use Oh My CPA.&#xD;
+&#xD;
+SECURITY: never empty the api-keys list in config.yaml, CPA then accepts requests without any key. Do not expose port 8317 to the internet without a reverse proxy and TLS.</Overview>
+  <Category>AI: Network:Proxy Tools:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/YOUR_GITHUB_USER/unraid-cliproxyapi/main/templates/cliproxyapi.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/YOUR_GITHUB_USER/unraid-cliproxyapi/main/icons/cliproxyapi.png</Icon>
+  <ExtraParams>--health-cmd='perl -MIO::Socket::INET -e "\$s=IO::Socket::INET-&gt;new(q(127.0.0.1:8317)) or exit 1; print \$s qq(GET /healthz HTTP/1.0\r\n\r\n); exit((\$s-&gt;getline // q()) =~ / 200 / ? 0 : 1)"' --health-interval=30s --health-timeout=5s --health-retries=3 --health-start-period=10s</ExtraParams>
+  <PostArgs>bash -c 'f=/data/config.yaml; mkdir -p /data/auths; if [ ! -s "$f" ]; then k="$CPA_API_KEY"; m=""; if [ -z "$k" ]; then k="sk-$(head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n")"; m=" Generated client API key: $k"; fi; printf "config-version: 8\nserver: {port: 8317}\nmanagement: {allow-remote: true, disable-control-panel: true}\naccess: {api-keys: [\"%s\"]}\noauth: {auth-dir: /data/auths}\nobservability: {usage: {usage-statistics-enabled: true, redis-usage-queue-retention-seconds: 60}}\n" "$k" &gt; "$f"; echo "[unraid] Created $f.$m"; fi; exec ./CLIProxyAPI -config "$f"'</PostArgs>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>Use the Oh-My-CPA template as the web console. Back up /mnt/user/appdata/cli-proxy-api: it holds your OAuth tokens.</Requires>
+  <Config Name="API port" Target="8317" Default="8317" Mode="tcp" Description="OpenAI/Claude/Gemini compatible API and management API. Clients use http://UNRAID_IP:8317/v1" Type="Port" Display="always" Required="true" Mask="false">8317</Config>
+  <Config Name="AppData" Target="/data" Default="/mnt/user/appdata/cli-proxy-api" Mode="rw" Description="config.yaml and OAuth credentials (auths/). Back this folder up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/cli-proxy-api</Config>
+  <Config Name="Management key" Target="MANAGEMENT_PASSWORD" Default="" Mode="" Description="Required. Plaintext management key (also the Oh My CPA sign-in password). Generate one with: openssl rand -hex 24" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Client API key (first start only)" Target="CPA_API_KEY" Default="" Mode="" Description="Key your AI clients send as Bearer token. Used only when config.yaml is created. Empty = generate a random sk-... key and print it in the container log." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Timezone" Target="TZ" Default="Etc/UTC" Mode="" Description="IANA time zone, for example Asia/Ho_Chi_Minh. Use the same value as Oh My CPA." Type="Variable" Display="always" Required="false" Mask="false">Etc/UTC</Config>
+  <Config Name="Logs" Target="/CLIProxyAPI/logs" Default="/mnt/user/appdata/cli-proxy-api/logs" Mode="rw" Description="Used only when file logging is turned on in config.yaml." Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/cli-proxy-api/logs</Config>
+</Container>

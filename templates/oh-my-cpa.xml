@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Oh-My-CPA</Name>
+  <Repository>wiziscool/oh-my-cpa:latest</Repository>
+  <Registry>https://hub.docker.com/r/wiziscool/oh-my-cpa</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/YOUR_GITHUB_USER/unraid-cliproxyapi/issues</Support>
+  <Project>https://github.com/WizisCool/oh-my-cpa</Project>
+  <Overview>Oh My CPA (OMC) is a self-hosted web console and observability layer for CLIProxyAPI v8+: providers, OAuth accounts and quota warmup, visual routing, live request records, OpenRouter based cost analytics, config editor with automatic backups, plugins and a built-in Agent/MCP.&#xD;
+&#xD;
+REQUIRES the CLIProxyAPI container. Sign in with the CLIProxyAPI management key.&#xD;
+&#xD;
+CPA address: if both containers share a custom Docker network (recommended), use http://CLIProxyAPI:8317. On the default bridge network use http://YOUR_UNRAID_IP:8317.&#xD;
+&#xD;
+Runs as nobody:users (99:100) with a read-only root filesystem and no capabilities. The in-app updater is disabled: update the image from the Unraid Docker tab instead.&#xD;
+&#xD;
+Back up the master key: it encrypts the secrets stored in the database.</Overview>
+  <Category>AI: Network:Management Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/YOUR_GITHUB_USER/unraid-cliproxyapi/main/templates/oh-my-cpa.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/YOUR_GITHUB_USER/unraid-cliproxyapi/main/icons/oh-my-cpa.png</Icon>
+  <ExtraParams>--user=99:100 --read-only --cap-drop=ALL --security-opt=no-new-privileges:true</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>CLIProxyAPI v8+ (install the CLIProxyAPI template from this repository first).</Requires>
+  <Config Name="WebUI port" Target="8080" Default="8318" Mode="tcp" Description="Web console. Container port 8080, host port 8318 by default to avoid the common 8080 conflict." Type="Port" Display="always" Required="true" Mask="false">8318</Config>
+  <Config Name="AppData" Target="/data" Default="/mnt/user/appdata/oh-my-cpa" Mode="rw" Description="SQLite database (oh-my-cpa.db). Must be writable by 99:100." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/oh-my-cpa</Config>
+  <Config Name="CLIProxyAPI URL" Target="OMCPA_CPA_BASE_URL" Default="http://CLIProxyAPI:8317" Mode="" Description="Custom network: http://CLIProxyAPI:8317. Bridge network: http://YOUR_UNRAID_IP:8317" Type="Variable" Display="always" Required="true" Mask="false">http://CLIProxyAPI:8317</Config>
+  <Config Name="CLIProxyAPI management key" Target="OMCPA_CPA_MANAGEMENT_KEY" Default="" Mode="" Description="Same value as MANAGEMENT_PASSWORD in the CLIProxyAPI container. Also your console sign-in password." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Master key" Target="OMCPA_MASTER_KEY" Default="" Mode="" Description="64 hex characters, generate with: openssl rand -hex 32. Encrypts stored secrets. Never change or lose it." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Timezone" Target="TZ" Default="Etc/UTC" Mode="" Description="IANA time zone, for example Asia/Ho_Chi_Minh. Use the same value as CLIProxyAPI." Type="Variable" Display="always" Required="false" Mask="false">Etc/UTC</Config>
+  <Config Name="Default language" Target="OMCPA_DEFAULT_LANGUAGE" Default="en" Mode="" Description="en, zh, zh-Hant, ms, or auto (follow the browser)." Type="Variable" Display="always" Required="false" Mask="false">en</Config>
+  <Config Name="Public URL" Target="OMCPA_PUBLIC_URL" Default="" Mode="" Description="Address browsers use, for example https://omc.example.com. An https:// value marks the session cookie Secure." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Trusted proxy CIDRs" Target="OMCPA_TRUSTED_PROXY_CIDRS" Default="" Mode="" Description="Comma separated CIDRs of your reverse proxy (SWAG, NPM, Traefik) for login throttling. Leave empty without a proxy." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Request record retention (days)" Target="OMCPA_USAGE_RETENTION_DAYS" Default="90" Mode="" Description="Days of request records to keep, 0 keeps everything. Dashboard statistics are kept permanently." Type="Variable" Display="advanced" Required="false" Mask="false">90</Config>
+  <Config Name="Update checks" Target="OMCPA_UPDATE_CHECK_ENABLED" Default="true" Mode="" Description="Show new OMC/CPA releases on the System page." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="In-app updater" Target="OMCPA_UPDATER_ENABLED" Default="false" Mode="" Description="Keep false on Unraid: updates are handled by the Docker tab." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+</Container>
