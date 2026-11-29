@@ -7,7 +7,7 @@
   <MyIP/>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/YOUR_GITHUB_USER/unraid-cliproxyapi/issues</Support>
+  <Support>https://github.com/nguyentrunghieu98/unraid-cliproxyapi/issues</Support>
   <Project>https://github.com/router-for-me/CLIProxyAPI</Project>
   <Overview>CLIProxyAPI (CPA) is a self-hosted AI gateway that exposes OpenAI, Claude, Gemini and Responses compatible APIs on top of your own OAuth accounts (Codex, Claude Code, Gemini CLI, Antigravity, Copilot, Kimi...) and upstream API keys, with routing, failover and quota handling.&#xD;
 &#xD;
@@ -18,8 +18,8 @@ FIRST START: when /data/config.yaml does not exist, this template writes a minim
 SECURITY: never empty the api-keys list in config.yaml, CPA then accepts requests without any key. Do not expose port 8317 to the internet without a reverse proxy and TLS.</Overview>
   <Category>AI: Network:Proxy Tools:</Category>
   <WebUI/>
-  <TemplateURL>https://raw.githubusercontent.com/YOUR_GITHUB_USER/unraid-cliproxyapi/main/templates/cliproxyapi.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/YOUR_GITHUB_USER/unraid-cliproxyapi/main/icons/cliproxyapi.png</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/nguyentrunghieu98/unraid-cliproxyapi/main/templates/cliproxyapi.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/nguyentrunghieu98/unraid-cliproxyapi/main/icons/cliproxyapi.png</Icon>
   <ExtraParams>--health-cmd='perl -MIO::Socket::INET -e "\$s=IO::Socket::INET-&gt;new(q(127.0.0.1:8317)) or exit 1; print \$s qq(GET /healthz HTTP/1.0\r\n\r\n); exit((\$s-&gt;getline // q()) =~ / 200 / ? 0 : 1)"' --health-interval=30s --health-timeout=5s --health-retries=3 --health-start-period=10s</ExtraParams>
   <PostArgs>bash -c 'f=/data/config.yaml; mkdir -p /data/auths; if [ ! -s "$f" ]; then k="$CPA_API_KEY"; m=""; if [ -z "$k" ]; then k="sk-$(head -c 24 /dev/urandom | od -An -tx1 | tr -d " \n")"; m=" Generated client API key: $k"; fi; printf "config-version: 8\nserver: {port: 8317}\nmanagement: {allow-remote: true, disable-control-panel: true}\naccess: {api-keys: [\"%s\"]}\noauth: {auth-dir: /data/auths}\nobservability: {usage: {usage-statistics-enabled: true, redis-usage-queue-retention-seconds: 60}}\n" "$k" &gt; "$f"; echo "[unraid] Created $f.$m"; fi; exec ./CLIProxyAPI -config "$f"'</PostArgs>
   <CPUset/>

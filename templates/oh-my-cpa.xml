@@ -7,7 +7,7 @@
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/YOUR_GITHUB_USER/unraid-cliproxyapi/issues</Support>
+  <Support>https://github.com/nguyentrunghieu98/unraid-cliproxyapi/issues</Support>
   <Project>https://github.com/WizisCool/oh-my-cpa</Project>
   <Overview>Oh My CPA (OMC) is a self-hosted web console and observability layer for CLIProxyAPI v8+: providers, OAuth accounts and quota warmup, visual routing, live request records, OpenRouter based cost analytics, config editor with automatic backups, plugins and a built-in Agent/MCP.&#xD;
 &#xD;
@@ -20,8 +20,8 @@ Runs as nobody:users (99:100) with a read-only root filesystem and no capabiliti
 Back up the master key: it encrypts the secrets stored in the database.</Overview>
   <Category>AI: Network:Management Tools:</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/YOUR_GITHUB_USER/unraid-cliproxyapi/main/templates/oh-my-cpa.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/YOUR_GITHUB_USER/unraid-cliproxyapi/main/icons/oh-my-cpa.png</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/nguyentrunghieu98/unraid-cliproxyapi/main/templates/oh-my-cpa.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/nguyentrunghieu98/unraid-cliproxyapi/main/icons/oh-my-cpa.png</Icon>
   <ExtraParams>--user=99:100 --read-only --cap-drop=ALL --security-opt=no-new-privileges:true</ExtraParams>
   <PostArgs/>
   <CPUset/>

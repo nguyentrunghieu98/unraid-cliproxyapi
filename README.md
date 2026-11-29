@@ -22,7 +22,7 @@ Browser ────────────────────────
 On the Unraid server (Terminal or SSH, as root):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USER/unraid-cliproxyapi/main/scripts/install.sh | bash -s -- --network cpa-net
+curl -fsSL https://raw.githubusercontent.com/nguyentrunghieu98/unraid-cliproxyapi/main/scripts/install.sh | bash -s -- --network cpa-net
 ```
 
 The installer:
@@ -39,7 +39,7 @@ uses the server IP instead), `--tz Asia/Ho_Chi_Minh` (default: the server time z
 
 ### Option B: Docker tab
 
-1. Docker → **Template repositories** → add `https://github.com/YOUR_GITHUB_USER/unraid-cliproxyapi`, Save.
+1. Docker → **Template repositories** → add `https://github.com/nguyentrunghieu98/unraid-cliproxyapi`, Save.
 2. Add Container → template **CLIProxyAPI**: set *Management key* (`openssl rand -hex 24`), optionally a
    *Client API key*, Apply.
 3. Add Container → template **Oh-My-CPA**: same management key, a *Master key* (`openssl rand -hex 32`),

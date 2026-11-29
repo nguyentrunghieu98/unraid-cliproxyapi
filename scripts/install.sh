@@ -16,7 +16,7 @@ TZ_VALUE="$(readlink /etc/localtime 2>/dev/null | sed 's#.*/zoneinfo/##')"
 TZ_VALUE="${TZ_VALUE:-Etc/UTC}"
 CPA_PORT=8317
 OMC_PORT=8318
-SRC="https://raw.githubusercontent.com/YOUR_GITHUB_USER/unraid-cliproxyapi/main/templates"
+SRC="https://raw.githubusercontent.com/nguyentrunghieu98/unraid-cliproxyapi/main/templates"
 FORCE=0
 
 while [ $# -gt 0 ]; do
