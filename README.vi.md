@@ -89,19 +89,18 @@ lệnh `docker run` mà nó sinh ra, nên YAML thụt lề sẽ bị hỏng. Bư
 Health check dùng `perl` gọi tới `/healthz`, vì Unraid xóa ký tự `<` và `>` khỏi các trường template
 trông giống HTML, nên không dùng được kiểu chuyển hướng `/dev/tcp` của bash.
 
-## Giao diện tiếng Việt (image tùy chọn)
+## Giao diện tiếng Việt
 
-Giao diện Oh My CPA gốc có tiếng Trung, tiếng Anh và tiếng Mã Lai. Repo này build image
-`ghcr.io/nguyentrunghieu98/oh-my-cpa-vi`: **giữ nguyên bản phát hành gốc**, chỉ thêm bản dịch tiếng Việt
-([`oh-my-cpa-vi/`](oh-my-cpa-vi)), chọn **Tiếng Việt** trong menu ngôn ngữ.
+Template và script cài đặt dùng image chính thức `wiziscool/oh-my-cpa:latest`. Bản dịch đã được
+gộp vào upstream qua [PR #791](https://github.com/WizisCool/oh-my-cpa/pull/791) sau bản
+[v0.4.17](https://github.com/WizisCool/oh-my-cpa/releases/tag/v0.4.17). Khi image chính thức có
+bản dịch, chọn **Tiếng Việt** trong giao diện hoặc đặt *Default language* là `vi`.
 
-- Một [workflow](.github/workflows/oh-my-cpa-vi.yml) kiểm tra upstream mỗi 6 giờ và tự build lại khi có
-  bản phát hành mới hoặc bản dịch thay đổi, nên tab Docker vẫn báo cập nhật như bình thường.
-- Câu nào upstream thêm hoặc sửa sau khi dịch sẽ tạm hiện tiếng Anh, build không bị lỗi vì chúng.
-  Nếu build thất bại, image cũ vẫn được giữ nguyên.
-- Cách dùng: sửa container Oh-My-CPA, đổi *Repository* thành `ghcr.io/nguyentrunghieu98/oh-my-cpa-vi:latest`
-  (có thể đặt *Default language* là `vi`). Khi upstream có sẵn tiếng Việt thì đổi lại về
-  `wiziscool/oh-my-cpa:latest`.
+Trong thời gian chờ, image tùy chọn `ghcr.io/nguyentrunghieu98/oh-my-cpa-vi:latest` có giao diện
+tiếng Việt. Để chuyển container Oh-My-CPA đang chạy sang image chính thức, mở phần chỉnh sửa
+container trong tab Docker của Unraid, đặt *Repository* là `wiziscool/oh-my-cpa:latest`, rồi bấm
+**Apply**. Giữ nguyên *AppData* và *Master key*. Đặt *Default language* là `en` hoặc `auto` nếu
+đang chạy v0.4.17.
 
 ## Lưu ý bảo mật
 
@@ -132,6 +131,6 @@ sed -i '/^\(CLIProxyAPI\|Oh-My-CPA\)\( \|$\)/d' /var/lib/docker/unraid-autostart
 
 ## Ghi nhận
 
-[CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) của router-for-me ·
+[CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) của router-for-me (icon lấy từ ảnh đại diện tổ chức trên GitHub) ·
 [Oh My CPA](https://github.com/WizisCool/oh-my-cpa) của WizisCool (MIT, icon lấy từ repo của dự án).
 Repo này là bản đóng gói không chính thức cho Unraid, giấy phép MIT.

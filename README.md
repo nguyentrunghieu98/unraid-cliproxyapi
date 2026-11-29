@@ -83,19 +83,17 @@ in OMC (Config) or directly in `/mnt/user/appdata/cli-proxy-api/config.yaml` (CP
 The health check uses `perl` against `/healthz` because Unraid strips `<` and `>` from template
 fields that look like HTML, which rules out bash's `/dev/tcp` redirections.
 
-## Vietnamese console (optional image)
+## Vietnamese console
 
-Oh My CPA's console ships in Chinese, English and Malay. This repository builds
-`ghcr.io/nguyentrunghieu98/oh-my-cpa-vi`: the **unchanged upstream release** plus a Vietnamese
-catalog ([`oh-my-cpa-vi/`](oh-my-cpa-vi)), selectable as **Tiếng Việt** in the language menu.
+The template and installer use the official `wiziscool/oh-my-cpa:latest` image. Vietnamese was
+merged upstream in [PR #791](https://github.com/WizisCool/oh-my-cpa/pull/791) after
+[v0.4.17](https://github.com/WizisCool/oh-my-cpa/releases/tag/v0.4.17). Once the official image
+includes that change, choose **Tiếng Việt** in the console or set *Default language* to `vi`.
 
-- A [workflow](.github/workflows/oh-my-cpa-vi.yml) checks upstream every 6 hours and rebuilds when a
-  new release or a translation change appears, so the Docker tab keeps offering updates.
-- Sentences added or changed upstream after the translation fall back to English; the build never
-  breaks on them. A failed build keeps the previous image.
-- To use it, edit the Oh-My-CPA container and set *Repository* to
-  `ghcr.io/nguyentrunghieu98/oh-my-cpa-vi:latest` (optionally *Default language* `vi`). Switch back to
-  `wiziscool/oh-my-cpa:latest` once upstream ships Vietnamese.
+Until then, the optional image `ghcr.io/nguyentrunghieu98/oh-my-cpa-vi:latest` provides Vietnamese.
+To switch an existing Oh-My-CPA container to the official image, edit it in the Unraid Docker tab,
+set *Repository* to `wiziscool/oh-my-cpa:latest`, and click **Apply**. Keep *AppData* and *Master key*
+as they are. Use `en` or `auto` for *Default language* while running v0.4.17.
 
 ## Security notes
 
@@ -126,6 +124,6 @@ sed -i '/^\(CLIProxyAPI\|Oh-My-CPA\)\( \|$\)/d' /var/lib/docker/unraid-autostart
 
 ## Credits
 
-[CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) by router-for-me ·
+[CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) by router-for-me (icon from its GitHub organization avatar) ·
 [Oh My CPA](https://github.com/WizisCool/oh-my-cpa) by WizisCool (MIT, icon from its repository).
 This repository is an unofficial Unraid packaging, MIT licensed.
