@@ -17,7 +17,13 @@ const locales = path.join(src, 'web/src/i18n/locales');
 const read = (file: string) => fs.readFileSync(path.join(src, file), 'utf8');
 const write = (file: string, text: string) => fs.writeFileSync(path.join(src, file), text);
 
-if (/id:\s*'vi'/.test(read('web/src/i18n/language.ts'))) {
+// Upstream moved the console from web/ to apps/web/ after it had already added Vietnamese, so
+// only the detection has to know the new path; the patches below apply to the old layout.
+const registry = ['apps/web/src/shared/i18n/language.ts', 'web/src/i18n/language.ts'].find((file) =>
+  fs.existsSync(path.join(src, file)),
+);
+if (!registry) throw new Error('language.ts not found: upstream moved its i18n directory again');
+if (/id:\s*'vi'/.test(read(registry))) {
   console.log('Upstream already ships Vietnamese: nothing to apply.');
   process.exit(0);
 }

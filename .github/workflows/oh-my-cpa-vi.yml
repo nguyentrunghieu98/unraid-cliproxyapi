@@ -93,7 +93,8 @@ jobs:
           corepack enable
           pnpm install --frozen-lockfile
           node --import tsx ../overlay/oh-my-cpa-vi/apply.mts
-          pnpm --dir web type-check
+          web=apps/web; [ -d "$web" ] || web=web
+          pnpm --dir "$web" type-check
           pnpm check-i18n
 
       - name: Set up Buildx
